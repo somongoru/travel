@@ -15,16 +15,26 @@
   </header>
   <div class="top">
     <div class="search" id="search">
+      <span class="search-icon">⌕</span>
       <input type="search" placeholder="行き先を検索（例：京都）" >
       <button type="button">検索</button>
       #検索欄
     </div>
     <div class="sibori" id="sibori">
-      <span>絞り込み</span>
-      <button type="button">人気</button>
-      <button type="button">自然</button>
-      <button type="button">温泉</button>
-      <button type="button">グルメ</button>
+      <div class="filter-title">
+      <div>
+        <h2>旅のスタイル</h2>
+        <p>気になるテーマを選んでください</p>
+      </div>
+      <button class="reset-button" type="button">リセット</button>
+    </div>
+
+    <div class="filter-buttons">
+      <button class="filter-chip selected" type="button">✦ 人気</button>
+      <button class="filter-chip" type="button">⌁ 自然</button>
+      <button class="filter-chip" type="button">♨ 温泉</button>
+      <button class="filter-chip" type="button">♧ グルメ</button>
+    </div>
       #絞り込み欄
     </div>
   </div>
