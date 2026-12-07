@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <title>たびとも君</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
   <header class="header">
@@ -95,8 +96,19 @@
   </div>
 
   <div class="MAP" id="MAP">
-    #MAP
+    <h2> おすすめ観光<MAP></h2>
+    <p>おすすめの観光地を地図から探そう！</p>
+
+    <div id="map" style="width: 100%; height: 450px;"></div>
+
+    <div class="map-info">
+      <h3>おすすめ観光スポット</h3>
+      <p> ハウステンボス（長崎県佐世保市）</p>
+      <p> 稲佐山（長崎県長崎市）</p>
+      <p> グラバー園（長崎県長崎市）</p>
+      <p> 九十九島（長崎県佐世保市）</p>
   </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
