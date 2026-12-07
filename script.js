@@ -106,3 +106,20 @@ class CarouselStepNav extends HTMLElement {}
 
 customElements.define("dads-carousel", Carousel);
 customElements.define("dads-carousel-step-nav", CarouselStepNav);
+
+const tags = document.querySelectorAll(".filter-tag");
+const resetButton = document.querySelector(".reset-tag");
+
+tags.forEach((tag) => {
+  tag.addEventListener("click", () => {
+    const selected = tag.classList.toggle("is-selected");
+    tag.setAttribute("aria-pressed", selected);
+  });
+});
+
+resetButton.addEventListener("click", () => {
+  tags.forEach((tag) => {
+    tag.classList.remove("is-selected");
+    tag.setAttribute("aria-pressed", "false");
+  });
+});
