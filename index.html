@@ -2,113 +2,56 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>たびとも君</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
   <header class="header">
-    <h3 style="margin: 0;">たびとも君</h3>
+    <h3>たびとも君</h3>
     <nav>
       <a href="#">ホーム</a>
       <a href="#">MAP</a>
     </nav>
   </header>
   <div class="top">
-    <div class="search" id="search">
-      <span class="search-icon">⌕</span>
-      <input type="search" placeholder="行き先を検索（例：京都）" >
+    <div class="search">
+      <input type="search" placeholder="行き先を検索（例：京都）">
       <button type="button">検索</button>
-      #検索欄
     </div>
-    <div class="sibori" id="sibori">
-      <div class="filter-title">
-      <div>
-        <h2>旅のスタイル</h2>
-        <p>気になるテーマを選んでください</p>
-      </div>
-      <button class="reset-button" type="button">リセット</button>
-    </div>
-
-    <div class="filter-buttons">
-      <button class="filter-chip selected" type="button">✦ 人気</button>
-      <button class="filter-chip" type="button">⌁ 自然</button>
-      <button class="filter-chip" type="button">♨ 温泉</button>
-      <button class="filter-chip" type="button">♧ グルメ</button>
-    </div>
-      #絞り込み欄
+    <div class="sibori">
+      <span>絞り込み</span>
+      <button type="button">人気</button>
+      <button type="button">自然</button>
+      <button type="button">温泉</button>
     </div>
   </div>
 
-  <div class="carousel" id="carousel">
-    <dads-carousel class="dads-carousel" breakpoint-rem="64" role="region" aria-labelledby="carousel-heading" data-js-unit="スライド">
-      <div class="dads-carousel__inner">
-        <h2 id="carousel-heading" class="dads-carousel__heading">開催中のイベント</h2>
-        <div class="dads-carousel__panels">
-          <div class="dads-carousel__panel-set">
-            <p class="dads-carousel__number dads-carousel__panel-number" aria-current="true" aria-hidden="true" data-js-current-number></p>
-            <div class="dads-carousel__main" aria-live="polite" aria-atomic="true">
-              <div class="dads-carousel__main-panel" data-js-main-panel>
-                <a class="dads-carousel__main-link" href="#link1" data-js-main-link>
-                  <span class="dads-u-visually-hidden" data-js-main-label>スライド1</span>
-                  <div class="dads-carousel__image-container" data-js-main-images>
-                    <img src="写真/スライド1.png"  alt="学ぼうSDGs 偶数月の第3土曜日 環境保全の「自分事化」で学べるワークショップ開催" width="696" height="392">
-                  </div>
-                </a>
-                <button class="dads-carousel__image-next" type="button" data-js-image-next-button aria-label="次のスライド">
-                  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m9 4.41 1.41-1.41L18 10.59 10.41 18 9 16.59 15.17 10.59 9 4.41Z" fill="currentcolor"></path>
-                  </svg>
-                </button>
-                <button class="dads-carousel__image-prev" type="button" data-js-image-prev-button aria-label="前のスライド">
-                  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m15 4.41-1.41-1.41L6 10.59 13.59 18 15 16.59 8.83 10.59 15 4.41Z" fill="currentcolor"></path>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <p class="dads-carousel__next">
-              <button type="button" data-js-next-button>
-                <span class="dads-carousel__next-image-container" data-js-next-image-container>
-                  <img src="写真/スライド2.png" alt="" width="696" height="392">
-                </span>
-                <span class="dads-carousel__next-image-label">次のスライド</span>
-              </button>
-            </p>
-            <div class="dads-carousel__main-bg"><div data-js-main-bg></div></div>
-            <div class="dads-carousel__next-bg"><div data-js-next-bg></div></div>
-          </div>
-        </div>
-        <div class="dads-carousel__controls" hidden>
-          <div hidden data-js-slide-source>
-            <div data-js-slide><a href="#link1"><img src="写真/スライド1.png" alt="プリバティ"></a></div>
-            <div data-js-slide><a href="#link2"><img src="写真/スライド2.png" alt="軍子"></a></div>
-            <div data-js-slide><a href="#link3"><img src="写真/スライド3.jpg" alt="フリーレン"></a></div>
-            <div data-js-slide><a href="#link4"><img src="写真/スライド4.jpg" alt="エモ"></a></div>
-          </div>
-        </div>
-      </div>
-    </dads-carousel>
+  <div class="carousel"></div>
+
+  <div class="pickup">
+    <h2>ピックアップ</h2>
+    <div id="card-list" aria-live="polite"></div>
   </div>
+  
+  <div class="MAP"></div>
 
-  <div class="pickup" id="pickup">
-    #ピックアップ欄
-  </div>
+  <button id="post-open" class="fab" type="button" aria-label="場所を投稿">＋</button>
 
-  <div class="MAP" id="MAP">
-    <h2> おすすめ観光<MAP></h2>
-    <p>おすすめの観光地を地図から探そう！</p>
-
-    <div id="map" style="width: 100%; height: 450px;"></div>
-
-    <div class="map-info">
-      <h3>おすすめ観光スポット</h3>
-      <p> ハウステンボス（長崎県佐世保市）</p>
-      <p> 稲佐山（長崎県長崎市）</p>
-      <p> グラバー園（長崎県長崎市）</p>
-      <p> 九十九島（長崎県佐世保市）</p>
-  </div>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <form class="post" id="post" hidden>
+    <button id="post-close" class="post-close" type="button" aria-label="閉じる">×</button>
+    <h2>場所を投稿</h2>
+    <label>カテゴリ<input id="card-category" placeholder="例：自然、グルメ"></label>
+    <label>場所名<input id="card-title" required></label>
+    <label>本文<textarea id="card-text" required></textarea></label>
+    <label>画像<input id="card-image" type="file" accept="image/*" required></label>
+    <div id="image-preview" hidden>
+      <img id="preview-image" alt="選択した画像のプレビュー">
+      <button id="image-remove" type="button">画像を削除</button>
+    </div>
+    <button id="post-submit" type="submit">投稿</button>
+  </form>
   <script src="script.js"></script>
 </body>
 </html>
