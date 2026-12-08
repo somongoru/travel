@@ -129,7 +129,7 @@ body {
   display: none;
 }
 
-.post-close {
+.close {
   position: absolute;
   top: 8px;
   right: 8px;
@@ -213,4 +213,45 @@ body {
     width: 58px;
     height: 58px;
   }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.login-card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: min(90vw, 360px);
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #333;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  display: grid;
+  gap: 10px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.login-card button {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.login-card #auth-error {
+  color: #c00;
+  min-height: 1em;
+  margin: 0;
+}
+
+#login-btn {
+  margin-left: auto;
 }

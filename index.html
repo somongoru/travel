@@ -14,6 +14,17 @@
       <a href="#">ホーム</a>
       <a href="#">MAP</a>
     </nav>
+  <button id="login-btn" type="button">ログイン</button>
+  <div id="auth-card" class="login-card" hidden>
+  <button id="auth-close" class="close" type="button" aria-label="閉じる">×</button>
+  <h2>ログイン / 新規登録</h2>
+  <input id="auth-name" placeholder="表示名（新規登録のとき）">
+  <input id="auth-email" type="email" placeholder="メール">
+  <input id="auth-password" type="password" placeholder="パスワード（6文字以上）">
+  <p id="auth-error"></p>
+  <button id="signin-btn" type="button">ログイン</button>
+  <button id="signup-btn" type="button">新規登録</button>
+</div>
   </header>
   <div class="top">
     <div class="search">
@@ -40,7 +51,7 @@
   <button id="post-open" class="fab" type="button" aria-label="場所を投稿">＋</button>
 
   <form class="post" id="post" hidden>
-    <button id="post-close" class="post-close" type="button" aria-label="閉じる">×</button>
+    <button id="close" class="close" type="button" aria-label="閉じる">×</button>
     <h2>場所を投稿</h2>
     <label>カテゴリ<input id="card-category" placeholder="例：自然、グルメ"></label>
     <label>場所名<input id="card-title" required></label>
@@ -52,6 +63,8 @@
     </div>
     <button id="post-submit" type="submit">投稿</button>
   </form>
-  <script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
