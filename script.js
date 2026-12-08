@@ -1,6 +1,6 @@
 const openBtn = document.getElementById("post-open");
 const postBox = document.getElementById("post");
-const closeBtn = document.getElementById("post-close");
+const closeBtn = document.getElementById("close");
 const cardList = document.getElementById("card-list");
 const imageInput = document.getElementById("card-image");
 const imagePreview = document.getElementById("image-preview");
