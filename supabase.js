@@ -42,6 +42,7 @@ signupBtn.addEventListener("click", async () => {
   });
   if (error) return showError(error.message);
   authCard.hidden = true;
+  window.dispatchEvent(new Event("auth-changed"));
 });
 
 signinBtn.addEventListener("click", async () => {
@@ -51,4 +52,5 @@ signinBtn.addEventListener("click", async () => {
   });
   if (error) return showError(error.message);
   authCard.hidden = true;
+  window.dispatchEvent(new Event("auth-changed"));
 });
