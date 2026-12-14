@@ -3,6 +3,10 @@ body {
   overflow-x: hidden;
 }
 
+button{
+  border-radius: 8px;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -89,6 +93,24 @@ body {
   margin: 5px 0;
 }
 
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.card-actions button {
+  cursor: pointer;
+}
+
+.reaction-button.active {
+  background-color: #f77878;
+}
+
+.reaction-button2.active {
+  background-color: #f8f66b;
+}
+
 .MAP {
   background-color: #c5e1a5;
 }
@@ -123,6 +145,7 @@ body {
   background: #c5e1a5;
   box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
   transform: translate(-50%, -50%);
+  border-radius: 12px;
 }
 
 .post[hidden] {
