@@ -1,6 +1,7 @@
 body {
   margin: 0;
   overflow-x: hidden;
+  background-color: #f3f4f2;
 }
 
 button{
@@ -16,7 +17,7 @@ button{
   align-items: center;
   gap: 10px;
   padding: 5px 20px;
-  background-color: #c5e1a5;
+  background-color: #f3f4f2;
 }
 
 .header h3 {
@@ -44,18 +45,18 @@ button{
 .search {
   flex: 1;
   min-height: 60px;
-  background-color: #c5E1A5;
+  background-color: #f3f4f2;
 }
 
 .sibori {
   width: 200px;
   min-height: 60px;
-  background-color: #c5E1A5
+  background-color: #f3f4f2;
 }
 
 .carousel {
   min-height: 250px;
-  background-color: #c5e1a5;
+  background-color: #f3f4f2;
 }
 
 .pickup,
@@ -64,7 +65,7 @@ button{
 }
 
 .pickup {
-  background-color: #c5e1a5;
+  background-color: #f3f4f2;
 }
 
 #card-list {
@@ -76,7 +77,7 @@ button{
   max-width: 420px;
   padding: 10px;
   border: none;
-  background: #c5e1a5;
+  background: #ffffff;
 }
 
 .card img {
@@ -84,7 +85,7 @@ button{
   width: 100%;
   height: 300px;
   object-fit: contain;
-  background: #c5e1a5;
+  background: #ffffff;
   margin-bottom: 10px;
 }
 
@@ -112,7 +113,7 @@ button{
 }
 
 .MAP {
-  background-color: #c5e1a5;
+  background-color: #f3f4f2;
 }
 
 .fab {
@@ -141,8 +142,8 @@ button{
   gap: 10px;
   width: min(420px, calc(100% - 40px));
   padding: 24px;
-  border: none;
-  background: #c5e1a5;
+  border: 1px solid #000;
+  background: #ffffff;
   box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
   transform: translate(-50%, -50%);
   border-radius: 12px;
@@ -250,8 +251,8 @@ button{
   z-index: 10;
   width: min(90vw, 360px);
   padding: 20px;
-  background: #c5e1a5;
-  border: 1px solid #333;
+  background: #ffffff;
+  border: 1px solid #000;
   border-radius: 12px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   display: grid;
@@ -377,20 +378,55 @@ button{
 
 #closeFilter:hover {
   background-color: #cccccc;
+}
+
 .header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
     position: relative;
-    justify-content: center;
+    min-height: 72px;
+    padding: 8px 20px;
+    background: #f3f4f2;
+    border-bottom: 1px solid #000;
 }
 
 .app-logo {
-    width: 350px;
-    max-width: 65%;
+    grid-column: 2;
+    grid-row: 1;
+    width: clamp(160px, 32vw, 280px);
+    max-width: 100%;
     height: auto;
-    border-radius: 50px;
+    border-radius: 12px;
     display: block;
 }
 
 #login-btn {
-    position: absolute;
-    right: 20px;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    position: static;
+    margin-left: 0;
+    padding: 8px 14px;
+    border: 1px solid #000;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .header {
+        grid-template-columns: minmax(0, 1fr) auto;
+        min-height: 64px;
+        padding: 8px 12px;
+    }
+
+    .app-logo {
+        grid-column: 1;
+        justify-self: start;
+        width: min(210px, calc(100vw - 120px));
+    }
+
+    #login-btn {
+        grid-column: 2;
+    }
 }
