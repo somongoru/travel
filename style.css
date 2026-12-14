@@ -44,7 +44,7 @@ body {
 }
 
 .sibori {
-  width: 70px;
+  width: 200px;
   min-height: 60px;
   background-color: #aaf;
 }
@@ -254,4 +254,104 @@ body {
 
 #login-btn {
   margin-left: auto;
+}
+/* 絞り込み画面 */
+#filterModal {
+  width: 90%;
+  max-width: 500px;
+  padding: 25px;
+  border: none;
+  border-radius: 15px;
+  background: white;
+  box-sizing: border-box;
+}
+
+/* 背景を暗くする */
+#filterModal::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+#filterModal h2 {
+  text-align: center;
+}
+
+/* ボタンを3列に並べる */
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+/* チェックボックスを隠す */
+.filter-grid input {
+  position: absolute;
+  opacity: 0;
+}
+
+/* 選択前 */
+.filter-grid span {
+  display: block;
+  padding: 12px;
+  text-align: center;
+  background: #f0f0f0;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* 選択後 */
+.filter-grid input:checked + span {
+  background: #4aa8e8;
+  color: white;
+  border-color: #4aa8e8;
+}
+
+/* プルダウン */
+#filterModal select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* リセット・決定 */
+.filter-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.filter-actions button {
+  width: 45%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+.reset-btn {
+  background: #e74c3c;
+}
+
+.submit-btn {
+  background: #2ecc71;
+}
+
+#closeFilter {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 35px;
+  height: 35px;
+  background-color: #eeeeee;
+  border: none;
+  border-radius: 50%;
+  font-size: 24px;
+  color: #333;
+  cursor: pointer;
+}
+
+#closeFilter:hover {
+  background-color: #cccccc;
 }

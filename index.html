@@ -32,11 +32,60 @@
       <button type="button">検索</button>
     </div>
     <div class="sibori">
-      <span>絞り込み</span>
-      <button type="button">人気</button>
-      <button type="button">自然</button>
-      <button type="button">温泉</button>
+      <button type="button" id="openFilter">▼ 絞り込み</button>
     </div>
+
+<dialog id="filterModal">
+      <form action="search.php" method="GET">
+        <h2>絞り込み</h2>
+        <h3>カテゴリ</h3>
+        <div class="filter-grid">
+          <label>
+            <input type="checkbox" name="genre[]" value="自然">
+            <span>自然</span>
+          </label>
+          <label>
+            <input type="checkbox" name="genre[]" value="温泉">
+            <span>温泉</span>
+          </label>
+          <label>
+            <input type="checkbox" name="genre[]" value="グルメ">
+            <span>グルメ</span>
+          </label>
+          <label>
+            <input type="checkbox" name="genre[]" value="歴史">
+            <span>歴史</span>
+          </label>
+          <label>
+            <input type="checkbox" name="genre[]" value="アクティビティ">
+            <span>アクティビティ</span>
+          </label>
+          <label>
+            <input type="checkbox" name="genre[]" value="その他">
+            <span>その他</span>
+          </label>
+        </div>
+
+        <h3>予算</h3>
+        <select name="price">
+          <option value="">指定なし</option>
+          <option value="0-1000">〜1,0000円</option>
+          <option value="1000-3000">1,0000円〜3,0000円</option>
+          <option value="3000-5000">3,0000円〜5,0000円</option>
+          <option value="5000-10000">5,0000円〜10,0000円</option>
+          <option value="10000-">10,0000円〜</option>
+        </select>
+
+        <div class="filter-actions">
+          <button type="reset" class="reset-btn">リセット</button>
+          <button type="submit" class="submit-btn">決定</button>
+        </div>
+        <button type="button" id="closeFilter">×</button>
+      </form>
+    </dialog>    
+
+    <script src="script.js" defer></script>
+
   </div>
 
   <div class="carousel"></div>
