@@ -74,3 +74,12 @@ postBox?.addEventListener("submit", (event) => {
   resetPost();
   postBox.hidden = true;
 });
+const modal = document.getElementById("filterModal");
+
+document.getElementById("openFilter").addEventListener("click", () => {
+  modal.showModal();
+});
+
+document.getElementById("closeFilter").addEventListener("click", () => {
+  modal.close();
+});
